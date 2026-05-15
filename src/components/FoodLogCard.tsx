@@ -1,29 +1,32 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useNutrition } from "../hooks/useNutrition";
+import { analyzeFood } from "../lib/analyzeFood";
 
 export function FoodLogCard() {
     const [foodInput, setFoodInput] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
     const { meals, logMeal } = useNutrition();
 
-    const handleAdd = () => {
-        if (!foodInput.trim()) return;
+    const handleAdd = async () => {
+        const trimmed = foodInput.trim();
+        if (!trimmed) return;
 
-        // TODO: Replace with LLM API call to parse nutrition
-        // For now, add a placeholder entry
-        logMeal(foodInput, [
-            {
-                name: foodInput,
-                quantity: "1 serving",
-                calories: 200,
-                protein: 10,
-                carbs: 25,
-                fat: 8,
-                fiber: 3,
-            },
-        ]);
-        setFoodInput("");
+        setLoading(true);
+        setError(null);
+
+        const result = await analyzeFood(trimmed);
+
+        if (result) {
+            logMeal(trimmed, result.items);
+            setFoodInput("");
+        } else {
+            setError("Couldn't analyze food. Try again.");
+        }
+
+        setLoading(false);
     };
 
     // Show last 3 meals, most recent first
@@ -41,14 +44,24 @@ export function FoodLogCard() {
                 placeholderTextColor="#666"
                 value={foodInput}
                 onChangeText={setFoodInput}
+                editable={!loading}
             />
             <TouchableOpacity
-                className="bg-green-400 rounded-xl py-3.5 items-center mb-4"
+                className={`rounded-xl py-3.5 items-center mb-4 ${loading ? "bg-green-400/50" : "bg-green-400"}`}
                 activeOpacity={0.8}
                 onPress={handleAdd}
+                disabled={loading}
             >
-                <Text className="text-black text-base font-bold">ADD</Text>
+                {loading ? (
+                    <ActivityIndicator color="#000" />
+                ) : (
+                    <Text className="text-black text-base font-bold">ADD</Text>
+                )}
             </TouchableOpacity>
+
+            {error && (
+                <Text className="text-red-400 text-xs mb-3">{error}</Text>
+            )}
 
             <View className="gap-2.5">
                 {recentMeals.map((meal) => (
