@@ -1,15 +1,19 @@
 import { Stack } from "expo-router";
 import "../global.css";
-import { AppProvider } from "../src/context";
+import { StatusToast } from "../src/components/StatusToast";
+import { AppProvider, ErrorProvider } from "../src/context";
 
 export default function RootLayout() {
   return (
-    <AppProvider>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-        }}
-      />
-    </AppProvider>
+    <ErrorProvider>
+      <AppProvider>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        />
+        <StatusToast />
+      </AppProvider>
+    </ErrorProvider>
   );
 }
