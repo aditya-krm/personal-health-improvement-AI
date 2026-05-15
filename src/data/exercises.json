@@ -1,0 +1,64 @@
+{
+    "monday": {
+        "title": "Push Day",
+        "exercises": [
+            "Bench Press",
+            "Overhead Press",
+            "Tricep Dips",
+            "Lateral Raises"
+        ]
+    },
+    "tuesday": {
+        "title": "Leg Day",
+        "exercises": [
+            "Squats",
+            "Leg Press",
+            "Lunges",
+            "Calf Raises"
+        ]
+    },
+    "wednesday": {
+        "title": "Pull Day",
+        "exercises": [
+            "Pull-ups",
+            "Rows",
+            "Bicep Curls",
+            "Cardio"
+        ]
+    },
+    "thursday": {
+        "title": "Push Day",
+        "exercises": [
+            "Incline Bench",
+            "Arnold Press",
+            "Skull Crushers",
+            "Cable Flyes"
+        ]
+    },
+    "friday": {
+        "title": "Leg Day",
+        "exercises": [
+            "Deadlifts",
+            "Romanian DL",
+            "Leg Curls",
+            "Hip Thrusts"
+        ]
+    },
+    "saturday": {
+        "title": "Pull Day",
+        "exercises": [
+            "Lat Pulldown",
+            "Face Pulls",
+            "Hammer Curls",
+            "Shrugs"
+        ]
+    },
+    "sunday": {
+        "title": "Rest Day",
+        "exercises": [
+            "Stretching",
+            "Foam Rolling",
+            "Light Walk"
+        ]
+    }
+}

@@ -1,18 +1,10 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Text, TouchableOpacity, View } from "react-native";
+import { useWorkout } from "../hooks/useWorkout";
 
-interface Exercise {
-  name: string;
-  done: boolean;
-}
+export function WorkoutCard() {
+  const { title, exercises, toggleExercise } = useWorkout();
 
-interface WorkoutCardProps {
-  title: string;
-  exercises: Exercise[];
-  onToggle: (index: number) => void;
-}
-
-export function WorkoutCard({ title, exercises, onToggle }: WorkoutCardProps) {
   return (
     <View className="bg-neutral-900 rounded-2xl p-5 mb-4">
       <View className="flex-row items-center gap-2 mb-3">
@@ -25,7 +17,7 @@ export function WorkoutCard({ title, exercises, onToggle }: WorkoutCardProps) {
           <TouchableOpacity
             key={index}
             className="flex-row items-center gap-3"
-            onPress={() => onToggle(index)}
+            onPress={() => toggleExercise(index)}
             activeOpacity={0.7}
           >
             <View
