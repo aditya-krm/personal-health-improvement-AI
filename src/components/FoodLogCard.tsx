@@ -4,6 +4,7 @@ import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from "reac
 import { useError } from "../context/ErrorContext";
 import { useNutrition } from "../hooks/useNutrition";
 import { analyzeFood } from "../lib/analyzeFood";
+import { MealAccordion } from "./MealAccordion";
 
 export function FoodLogCard() {
   const [foodInput, setFoodInput] = useState("");
@@ -35,8 +36,8 @@ export function FoodLogCard() {
     }
   };
 
-  // Show last 3 meals, most recent first
-  const recentMeals = [...meals].reverse().slice(0, 3);
+  // Show all meals, most recent first
+  const sortedMeals = [...meals].reverse();
 
   return (
     <View className="bg-neutral-900 rounded-2xl p-5 mb-4">
@@ -65,26 +66,12 @@ export function FoodLogCard() {
         )}
       </TouchableOpacity>
 
-      <View className="gap-2.5">
-        {recentMeals.length === 0 ? (
+      <View className="gap-2">
+        {sortedMeals.length === 0 ? (
           <Text className="text-neutral-500 text-sm">No meals logged yet today.</Text>
         ) : (
-          recentMeals.map((meal) => (
-            <View key={meal.id} className="flex-row items-center justify-between">
-              <View className="flex-row items-center gap-2 flex-1">
-                <Ionicons name="ellipse" size={6} color="#4ade80" />
-                <Text className="text-neutral-400 text-sm flex-1" numberOfLines={1}>
-                  {meal.rawInput} - {meal.totalCalories} kcal
-                </Text>
-              </View>
-              <TouchableOpacity
-                onPress={() => removeMeal(meal.id)}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                activeOpacity={0.6}
-              >
-                <Ionicons name="close-circle" size={18} color="#666" />
-              </TouchableOpacity>
-            </View>
+          sortedMeals.map((meal) => (
+            <MealAccordion key={meal.id} meal={meal} onDelete={removeMeal} />
           ))
         )}
       </View>
