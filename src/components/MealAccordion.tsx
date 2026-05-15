@@ -32,29 +32,29 @@ export function MealAccordion({ meal, onDelete }: MealAccordionProps) {
       <TouchableOpacity
         onPress={toggle}
         activeOpacity={0.7}
-        className="flex-row items-center justify-between px-4 py-3"
+        className="flex-row items-center justify-between px-4 py-3.5"
       >
         <View className="flex-row items-center gap-2 flex-1">
-          <Ionicons name="ellipse" size={6} color="#4ade80" />
-          <Text className="text-white text-sm font-medium flex-1" numberOfLines={1}>
+          <Ionicons name="ellipse" size={8} color="#4ade80" />
+          <Text className="text-white text-base font-medium flex-1" numberOfLines={1}>
             {meal.rawInput}
           </Text>
         </View>
         <View className="flex-row items-center gap-2">
-          <Text className="text-green-400 text-sm font-semibold">
+          <Text className="text-green-400 text-base font-semibold">
             {meal.totalCalories} kcal
           </Text>
           <Animated.View style={{ transform: [{ rotate: rotateInterpolate }] }}>
-            <Ionicons name="chevron-down" size={16} color="#888" />
+            <Ionicons name="chevron-down" size={18} color="#888" />
           </Animated.View>
         </View>
       </TouchableOpacity>
 
       {/* Expanded content */}
       {expanded && (
-        <View className="px-4 pb-3">
+        <View className="px-4 pb-4">
           {/* Macro summary */}
-          <View className="flex-row justify-between mb-3 bg-neutral-900 rounded-lg px-3 py-2">
+          <View className="flex-row justify-between mb-3 bg-neutral-900 rounded-lg px-4 py-3">
             <MacroPill label="Protein" value={meal.totalProtein} unit="g" />
             <MacroPill label="Carbs" value={meal.totalCarbs} unit="g" />
             <MacroPill label="Fat" value={meal.totalFat} unit="g" />
@@ -63,18 +63,16 @@ export function MealAccordion({ meal, onDelete }: MealAccordionProps) {
 
           {/* Individual items */}
           {meal.items.length > 1 && (
-            <View className="gap-2 mb-3">
+            <View className="gap-2.5 mb-3">
               {meal.items.map((item, index) => (
                 <View key={index} className="flex-row items-center justify-between">
                   <View className="flex-row items-center gap-2 flex-1">
-                    <Text className="text-neutral-500 text-xs">•</Text>
-                    <Text className="text-neutral-300 text-xs flex-1">
+                    <Text className="text-neutral-500 text-sm">•</Text>
+                    <Text className="text-neutral-300 text-sm flex-1">
                       {item.name} ({item.quantity})
                     </Text>
                   </View>
-                  <Text className="text-neutral-400 text-xs">
-                    {item.calories} kcal
-                  </Text>
+                  <Text className="text-neutral-400 text-sm">{item.calories} kcal</Text>
                 </View>
               ))}
             </View>
@@ -83,7 +81,7 @@ export function MealAccordion({ meal, onDelete }: MealAccordionProps) {
           {/* Single item detail */}
           {meal.items.length === 1 && (
             <View className="mb-3">
-              <Text className="text-neutral-400 text-xs">
+              <Text className="text-neutral-400 text-sm">
                 {meal.items[0].name} · {meal.items[0].quantity}
               </Text>
             </View>
@@ -93,10 +91,10 @@ export function MealAccordion({ meal, onDelete }: MealAccordionProps) {
           <TouchableOpacity
             onPress={() => onDelete(meal.id)}
             activeOpacity={0.7}
-            className="flex-row items-center justify-center gap-1 py-2 border border-neutral-700 rounded-lg"
+            className="flex-row items-center justify-center gap-1.5 py-2.5 border border-neutral-700 rounded-lg"
           >
-            <Ionicons name="trash-outline" size={14} color="#f87171" />
-            <Text className="text-red-400 text-xs font-medium">Remove</Text>
+            <Ionicons name="trash-outline" size={16} color="#f87171" />
+            <Text className="text-red-400 text-sm font-medium">Remove</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -107,10 +105,10 @@ export function MealAccordion({ meal, onDelete }: MealAccordionProps) {
 function MacroPill({ label, value, unit }: { label: string; value: number; unit: string }) {
   return (
     <View className="items-center">
-      <Text className="text-white text-xs font-semibold">
+      <Text className="text-white text-sm font-semibold">
         {value}{unit}
       </Text>
-      <Text className="text-neutral-500 text-[10px]">{label}</Text>
+      <Text className="text-neutral-500 text-xs">{label}</Text>
     </View>
   );
 }

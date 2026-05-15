@@ -36,17 +36,16 @@ export function FoodLogCard() {
     }
   };
 
-  // Show all meals, most recent first
   const sortedMeals = [...meals].reverse();
 
   return (
     <View className="bg-neutral-900 rounded-2xl p-5 mb-4">
-      <View className="flex-row items-center gap-2 mb-3">
-        <Ionicons name="restaurant-outline" size={20} color="#4ade80" />
-        <Text className="text-white text-base font-semibold">Log Food</Text>
+      <View className="flex-row items-center gap-2 mb-4">
+        <Ionicons name="restaurant-outline" size={22} color="#4ade80" />
+        <Text className="text-white text-lg font-semibold">Log Food</Text>
       </View>
       <TextInput
-        className="bg-neutral-800 rounded-xl px-4 py-3.5 text-white text-base mb-3"
+        className="bg-neutral-800 rounded-xl px-4 py-4 text-white text-lg mb-3"
         placeholder="Type what you ate..."
         placeholderTextColor="#666"
         value={foodInput}
@@ -54,7 +53,7 @@ export function FoodLogCard() {
         editable={!loading}
       />
       <TouchableOpacity
-        className={`rounded-xl py-3.5 items-center mb-4 ${loading ? "bg-green-400/50" : "bg-green-400"}`}
+        className={`rounded-xl py-4 items-center mb-5 ${loading ? "bg-green-400/50" : "bg-green-400"}`}
         activeOpacity={0.8}
         onPress={handleAdd}
         disabled={loading}
@@ -62,13 +61,13 @@ export function FoodLogCard() {
         {loading ? (
           <ActivityIndicator color="#000" />
         ) : (
-          <Text className="text-black text-base font-bold">ADD</Text>
+          <Text className="text-black text-lg font-bold">ADD</Text>
         )}
       </TouchableOpacity>
 
-      <View className="gap-2">
+      <View className="gap-2.5">
         {sortedMeals.length === 0 ? (
-          <Text className="text-neutral-500 text-sm">No meals logged yet today.</Text>
+          <Text className="text-neutral-500 text-base">No meals logged yet today.</Text>
         ) : (
           sortedMeals.map((meal) => (
             <MealAccordion key={meal.id} meal={meal} onDelete={removeMeal} />
