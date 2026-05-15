@@ -1,5 +1,14 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import exerciseData from "../data/exercises.json";
+import { isSameDay, loadState, saveState, type PersistedState } from "../lib/storage";
 import type { MealEntry, NutritionGoals, NutritionItem } from "../types/nutrition";
 
 // --- Types ---
@@ -28,6 +37,7 @@ interface AppState {
   day: DayState;
   workout: WorkoutState;
   nutrition: NutritionState;
+  hydrated: boolean;
 }
 
 interface AppContextValue {
@@ -56,6 +66,18 @@ function generateId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
 
+function getDefaultState(today: Date): AppState {
+  return {
+    day: { date: today, streak: 1 },
+    workout: getWorkoutForDate(today),
+    nutrition: {
+      goals: { calories: 1700, protein: 140, carbs: 180, fat: 55 },
+      meals: [],
+    },
+    hydrated: false,
+  };
+}
+
 // --- Context ---
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -64,47 +86,78 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const today = useMemo(() => new Date(), []);
+  const [state, setState] = useState<AppState>(() => getDefaultState(today));
+  const isInitialMount = useRef(true);
 
-  const [state, setState] = useState<AppState>(() => ({
-    day: {
-      date: today,
-      streak: 7,
-    },
-    workout: getWorkoutForDate(today),
-    nutrition: {
-      goals: {
-        calories: 1700,
-        protein: 140,
-        carbs: 180,
-        fat: 55,
+  // Load persisted state on mount
+  useEffect(() => {
+    (async () => {
+      const persisted = await loadState();
+
+      if (!persisted) {
+        // First time — use defaults
+        setState((prev) => ({ ...prev, hydrated: true }));
+        return;
+      }
+
+      const lastSaved = new Date(persisted.lastSavedDate);
+      const isToday = isSameDay(lastSaved, today);
+
+      if (isToday) {
+        // Same day — restore everything
+        setState({
+          day: { date: today, streak: persisted.streak },
+          workout: persisted.workout,
+          nutrition: {
+            goals: persisted.nutrition.goals,
+            meals: persisted.nutrition.meals.map((m) => ({
+              ...m,
+              loggedAt: new Date(m.loggedAt),
+            })),
+          },
+          hydrated: true,
+        });
+      } else {
+        // New day — reset meals & workout, keep streak + goals
+        setState({
+          day: { date: today, streak: persisted.streak + 1 },
+          workout: getWorkoutForDate(today),
+          nutrition: {
+            goals: persisted.nutrition.goals,
+            meals: [],
+          },
+          hydrated: true,
+        });
+      }
+    })();
+  }, [today]);
+
+  // Persist state on every change (after initial hydration)
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
+    if (!state.hydrated) return;
+
+    const persisted: PersistedState = {
+      lastSavedDate: state.day.date.toISOString(),
+      streak: state.day.streak,
+      workout: state.workout,
+      nutrition: {
+        goals: state.nutrition.goals,
+        meals: state.nutrition.meals.map((m) => ({
+          ...m,
+          loggedAt: m.loggedAt.toISOString(),
+        })),
       },
-      meals: [
-        // Hardcoded sample meals for now — will be replaced by AI-logged entries
-        {
-          id: "sample-1",
-          rawInput: "Oatmeal with milk",
-          items: [{ name: "Oatmeal", quantity: "100g", calories: 310, protein: 11, carbs: 54, fat: 7, fiber: 8 }],
-          totalCalories: 310,
-          totalProtein: 11,
-          totalCarbs: 54,
-          totalFat: 7,
-          totalFiber: 8,
-          loggedAt: new Date(),
-        },
-        {
-          id: "sample-2",
-          rawInput: "Protein Shake",
-          items: [{ name: "Protein Shake", quantity: "1 scoop + milk", calories: 250, protein: 30, carbs: 12, fat: 5, fiber: 1 }],
-          totalCalories: 250,
-          totalProtein: 30,
-          totalCarbs: 12,
-          totalFat: 5,
-          totalFiber: 1,
-          loggedAt: new Date(),
-        },
-      ],
-    },
-  }));
+    };
+
+    saveState(persisted);
+  }, [state]);
+
+  // --- Actions ---
 
   const setStreak = (streak: number) => {
     setState((prev) => ({
