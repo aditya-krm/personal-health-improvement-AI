@@ -1,4 +1,5 @@
 import { File, Paths } from "expo-file-system";
+import type { WorkoutState } from "../types/workout";
 
 const stateFile = new File(Paths.document, "app_state.json");
 
@@ -10,10 +11,7 @@ export interface PersistedState {
   /** ISO date string of when this data was last saved */
   lastSavedDate: string;
   streak: number;
-  workout: {
-    title: string;
-    exercises: { name: string; done: boolean }[];
-  };
+  workout: WorkoutState;
   nutrition: {
     goals: {
       calories: number;
@@ -40,6 +38,10 @@ export interface PersistedState {
       totalFiber: number;
       loggedAt: string;
     }[];
+  };
+  activity?: {
+    steps: number;
+    stepsGoal: number;
   };
 }
 

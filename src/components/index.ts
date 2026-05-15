@@ -1,4 +1,4 @@
-export { CalorieRing } from "./CalorieRing";
+export { DailyStats } from "./DailyStats";
 export { FoodLogCard } from "./FoodLogCard";
 export { Header } from "./Header";
 export { MealAccordion } from "./MealAccordion";

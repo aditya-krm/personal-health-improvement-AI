@@ -10,6 +10,7 @@ import {
 import exerciseData from "../data/exercises.json";
 import { isSameDay, loadState, saveState, type PersistedState } from "../lib/storage";
 import type { MealEntry, NutritionGoals, NutritionItem } from "../types/nutrition";
+import type { WorkoutExercise, WorkoutState } from "../types/workout";
 
 // --- Types ---
 
@@ -18,25 +19,21 @@ interface DayState {
   streak: number;
 }
 
-interface Exercise {
-  name: string;
-  done: boolean;
-}
-
-interface WorkoutState {
-  title: string;
-  exercises: Exercise[];
-}
-
 interface NutritionState {
   goals: NutritionGoals;
   meals: MealEntry[];
+}
+
+interface ActivityState {
+  steps: number;
+  stepsGoal: number;
 }
 
 interface AppState {
   day: DayState;
   workout: WorkoutState;
   nutrition: NutritionState;
+  activity: ActivityState;
   hydrated: boolean;
 }
 
@@ -46,19 +43,64 @@ interface AppContextValue {
   toggleExercise: (index: number) => void;
   addMeal: (rawInput: string, items: NutritionItem[]) => void;
   removeMeal: (id: string) => void;
+  setSteps: (steps: number) => void;
 }
 
 // --- Helpers ---
 
 const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] as const;
 
+function formatExerciseDetail(ex: Record<string, unknown>): string {
+  // HIIT type
+  if (ex.type === "hiit") {
+    return `${ex.rounds} rounds · ${ex.work_sec}s work / ${ex.rest_sec}s rest · ${ex.cycles} cycles`;
+  }
+  // Circuit type
+  if (ex.type === "circuit") {
+    return `${ex.rounds} rounds · ${ex.work_sec}s work / ${ex.rest_sec}s rest`;
+  }
+  // Duration-based (treadmill, stretching, etc.)
+  if (ex.duration_min) {
+    return `${ex.duration_min} min`;
+  }
+  // Duration in seconds (plank)
+  if (ex.duration_sec && ex.sets) {
+    return `${ex.sets}×${ex.duration_sec}s · ${ex.rest_sec}s rest`;
+  }
+  // Standard sets × reps
+  if (ex.sets && ex.reps) {
+    return `${ex.sets}×${ex.reps} · ${ex.rest_sec}s rest`;
+  }
+  return "";
+}
+
+function parseExercises(items: Record<string, unknown>[], section: "cardio" | "daywise"): WorkoutExercise[] {
+  return items.map((ex) => ({
+    name: ex.name as string,
+    done: false,
+    section,
+    detail: formatExerciseDetail(ex),
+    notes: ex.notes as string | undefined,
+    subExercises: (ex.exercises as string[] | undefined) ?? undefined,
+  }));
+}
+
 function getWorkoutForDate(date: Date): WorkoutState {
   const dayKey = DAYS[date.getDay()] as keyof typeof exerciseData;
-  const dayData = exerciseData[dayKey];
+  const dayData = exerciseData[dayKey] as Record<string, unknown>;
+
+  const cardioItems = (dayData.cardio as Record<string, unknown>[]) ?? [];
+  const daywiseItems = (dayData.daywise as Record<string, unknown>[]) ?? [];
+
+  const exercises: WorkoutExercise[] = [
+    ...parseExercises(cardioItems, "cardio"),
+    ...parseExercises(daywiseItems, "daywise"),
+  ];
 
   return {
-    title: dayData.title,
-    exercises: dayData.exercises.map((name) => ({ name, done: false })),
+    focus: dayData.focus as string,
+    totalTimeMin: (dayData.total_time_min as number) ?? 0,
+    exercises,
   };
 }
 
@@ -73,6 +115,10 @@ function getDefaultState(today: Date): AppState {
     nutrition: {
       goals: { calories: 1700, protein: 140, carbs: 180, fat: 55 },
       meals: [],
+    },
+    activity: {
+      steps: 0,
+      stepsGoal: 10000,
     },
     hydrated: false,
   };
@@ -95,7 +141,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const persisted = await loadState();
 
       if (!persisted) {
-        // First time — use defaults
         setState((prev) => ({ ...prev, hydrated: true }));
         return;
       }
@@ -104,7 +149,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const isToday = isSameDay(lastSaved, today);
 
       if (isToday) {
-        // Same day — restore everything
         setState({
           day: { date: today, streak: persisted.streak },
           workout: persisted.workout,
@@ -115,16 +159,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
               loggedAt: new Date(m.loggedAt),
             })),
           },
+          activity: persisted.activity ?? { steps: 0, stepsGoal: 10000 },
           hydrated: true,
         });
       } else {
-        // New day — reset meals & workout, keep streak + goals
         setState({
           day: { date: today, streak: persisted.streak + 1 },
           workout: getWorkoutForDate(today),
           nutrition: {
             goals: persisted.nutrition.goals,
             meals: [],
+          },
+          activity: {
+            steps: 0,
+            stepsGoal: persisted.activity?.stepsGoal ?? 10000,
           },
           hydrated: true,
         });
@@ -152,6 +200,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           loggedAt: m.loggedAt.toISOString(),
         })),
       },
+      activity: state.activity,
     };
 
     saveState(persisted);
@@ -216,8 +265,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  const setSteps = (steps: number) => {
+    setState((prev) => ({
+      ...prev,
+      activity: { ...prev.activity, steps },
+    }));
+  };
+
   return (
-    <AppContext.Provider value={{ state, setStreak, toggleExercise, addMeal, removeMeal }}>
+    <AppContext.Provider value={{ state, setStreak, toggleExercise, addMeal, removeMeal, setSteps }}>
       {children}
     </AppContext.Provider>
   );

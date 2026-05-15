@@ -1,5 +1,5 @@
 import { ScrollView, StatusBar, View } from "react-native";
-import { CalorieRing } from "../src/components/CalorieRing";
+import { DailyStats } from "../src/components/DailyStats";
 import { FoodLogCard } from "../src/components/FoodLogCard";
 import { Header } from "../src/components/Header";
 import { WorkoutCard } from "../src/components/WorkoutCard";
@@ -13,7 +13,7 @@ export default function Index() {
         showsVerticalScrollIndicator={false}
       >
         <Header />
-        <CalorieRing />
+        <DailyStats />
         <WorkoutCard />
         <FoodLogCard />
       </ScrollView>

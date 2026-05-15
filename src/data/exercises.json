@@ -1,64 +1,477 @@
 {
     "monday": {
-        "title": "Push Day",
-        "exercises": [
-            "Bench Press",
-            "Overhead Press",
-            "Tricep Dips",
-            "Lateral Raises"
-        ]
+        "day": "Monday",
+        "focus": "Chest",
+        "cardio": [
+            {
+                "name": "Treadmill (Incline Walk/Jog)",
+                "duration_min": 15,
+                "notes": "Incline 5-8%, pace 5-6 km/h"
+            },
+            {
+                "name": "Push-ups",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            },
+            {
+                "name": "Plank",
+                "sets": 3,
+                "duration_sec": 60,
+                "rest_sec": 30
+            },
+            {
+                "name": "Sit-ups / Crunches",
+                "sets": 3,
+                "reps": 25,
+                "rest_sec": 45
+            },
+            {
+                "name": "Ab Crunch Machine",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            }
+        ],
+        "daywise": [
+            {
+                "name": "Flat Barbell/Dumbbell Bench Press",
+                "sets": 4,
+                "reps": 10,
+                "rest_sec": 90
+            },
+            {
+                "name": "Incline Dumbbell Press",
+                "sets": 3,
+                "reps": 12,
+                "rest_sec": 90
+            },
+            {
+                "name": "Cable Chest Fly / Pec Deck",
+                "sets": 3,
+                "reps": 15,
+                "rest_sec": 75
+            },
+            {
+                "name": "Push-ups (Slow Eccentric)",
+                "sets": 3,
+                "reps": "failure",
+                "rest_sec": 60
+            }
+        ],
+        "total_time_min": 120
     },
     "tuesday": {
-        "title": "Leg Day",
-        "exercises": [
-            "Squats",
-            "Leg Press",
-            "Lunges",
-            "Calf Raises"
-        ]
+        "day": "Tuesday",
+        "focus": "Back",
+        "cardio": [
+            {
+                "name": "Treadmill (Incline Walk/Jog)",
+                "duration_min": 15,
+                "notes": "Incline 5-8%, pace 5-6 km/h"
+            },
+            {
+                "name": "Push-ups",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            },
+            {
+                "name": "Plank",
+                "sets": 3,
+                "duration_sec": 60,
+                "rest_sec": 30
+            },
+            {
+                "name": "Sit-ups / Crunches",
+                "sets": 3,
+                "reps": 25,
+                "rest_sec": 45
+            },
+            {
+                "name": "Ab Crunch Machine",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            }
+        ],
+        "daywise": [
+            {
+                "name": "Deadlift",
+                "sets": 4,
+                "reps": 8,
+                "rest_sec": 120
+            },
+            {
+                "name": "Lat Pulldown",
+                "sets": 4,
+                "reps": 12,
+                "rest_sec": 90
+            },
+            {
+                "name": "Seated Cable Row",
+                "sets": 3,
+                "reps": 12,
+                "rest_sec": 90
+            },
+            {
+                "name": "Dumbbell Single-Arm Row",
+                "sets": 3,
+                "reps": 12,
+                "rest_sec": 75,
+                "notes": "Each side"
+            },
+            {
+                "name": "Face Pulls",
+                "sets": 3,
+                "reps": 15,
+                "rest_sec": 60
+            }
+        ],
+        "total_time_min": 120
     },
     "wednesday": {
-        "title": "Pull Day",
-        "exercises": [
-            "Pull-ups",
-            "Rows",
-            "Bicep Curls",
-            "Cardio"
-        ]
+        "day": "Wednesday",
+        "focus": "Shoulders + Core",
+        "cardio": [
+            {
+                "name": "Treadmill (Incline Walk/Jog)",
+                "duration_min": 15,
+                "notes": "Incline 5-8%, pace 5-6 km/h"
+            },
+            {
+                "name": "Push-ups",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            },
+            {
+                "name": "Plank",
+                "sets": 3,
+                "duration_sec": 60,
+                "rest_sec": 30
+            },
+            {
+                "name": "Sit-ups / Crunches",
+                "sets": 3,
+                "reps": 25,
+                "rest_sec": 45
+            },
+            {
+                "name": "Ab Crunch Machine",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            }
+        ],
+        "daywise": [
+            {
+                "name": "Overhead Barbell/Dumbbell Press",
+                "sets": 4,
+                "reps": 10,
+                "rest_sec": 90
+            },
+            {
+                "name": "Lateral Raises",
+                "sets": 4,
+                "reps": 15,
+                "rest_sec": 75
+            },
+            {
+                "name": "Front Raises",
+                "sets": 3,
+                "reps": 12,
+                "rest_sec": 75
+            },
+            {
+                "name": "Rear Delt Fly",
+                "sets": 3,
+                "reps": 15,
+                "rest_sec": 60
+            },
+            {
+                "name": "Hanging Leg Raises",
+                "sets": 4,
+                "reps": 15,
+                "rest_sec": 60
+            },
+            {
+                "name": "Cable Crunches",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            },
+            {
+                "name": "Plank (Extra)",
+                "sets": 3,
+                "duration_sec": 45,
+                "rest_sec": 30
+            }
+        ],
+        "total_time_min": 120
     },
     "thursday": {
-        "title": "Push Day",
-        "exercises": [
-            "Incline Bench",
-            "Arnold Press",
-            "Skull Crushers",
-            "Cable Flyes"
-        ]
+        "day": "Thursday",
+        "focus": "Legs",
+        "cardio": [
+            {
+                "name": "Treadmill (Incline Walk/Jog)",
+                "duration_min": 15,
+                "notes": "Incline 5-8%, pace 5-6 km/h"
+            },
+            {
+                "name": "Push-ups",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            },
+            {
+                "name": "Plank",
+                "sets": 3,
+                "duration_sec": 60,
+                "rest_sec": 30
+            },
+            {
+                "name": "Sit-ups / Crunches",
+                "sets": 3,
+                "reps": 25,
+                "rest_sec": 45
+            },
+            {
+                "name": "Ab Crunch Machine",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            }
+        ],
+        "daywise": [
+            {
+                "name": "Barbell Squat",
+                "sets": 4,
+                "reps": 10,
+                "rest_sec": 120
+            },
+            {
+                "name": "Leg Press",
+                "sets": 4,
+                "reps": 12,
+                "rest_sec": 90
+            },
+            {
+                "name": "Romanian Deadlift",
+                "sets": 3,
+                "reps": 12,
+                "rest_sec": 90
+            },
+            {
+                "name": "Leg Curl",
+                "sets": 3,
+                "reps": 15,
+                "rest_sec": 75
+            },
+            {
+                "name": "Leg Extension",
+                "sets": 3,
+                "reps": 15,
+                "rest_sec": 75
+            },
+            {
+                "name": "Calf Raises",
+                "sets": 4,
+                "reps": 20,
+                "rest_sec": 60
+            }
+        ],
+        "total_time_min": 120
     },
     "friday": {
-        "title": "Leg Day",
-        "exercises": [
-            "Deadlifts",
-            "Romanian DL",
-            "Leg Curls",
-            "Hip Thrusts"
-        ]
+        "day": "Friday",
+        "focus": "Arms + Core",
+        "cardio": [
+            {
+                "name": "Treadmill (Incline Walk/Jog)",
+                "duration_min": 15,
+                "notes": "Incline 5-8%, pace 5-6 km/h"
+            },
+            {
+                "name": "Push-ups",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            },
+            {
+                "name": "Plank",
+                "sets": 3,
+                "duration_sec": 60,
+                "rest_sec": 30
+            },
+            {
+                "name": "Sit-ups / Crunches",
+                "sets": 3,
+                "reps": 25,
+                "rest_sec": 45
+            },
+            {
+                "name": "Ab Crunch Machine",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            }
+        ],
+        "daywise": [
+            {
+                "name": "Barbell Curl",
+                "sets": 4,
+                "reps": 12,
+                "rest_sec": 75
+            },
+            {
+                "name": "Hammer Curl",
+                "sets": 3,
+                "reps": 12,
+                "rest_sec": 75
+            },
+            {
+                "name": "Tricep Pushdown",
+                "sets": 4,
+                "reps": 12,
+                "rest_sec": 75
+            },
+            {
+                "name": "Skull Crushers",
+                "sets": 3,
+                "reps": 12,
+                "rest_sec": 90
+            },
+            {
+                "name": "Overhead Tricep Extension",
+                "sets": 3,
+                "reps": 15,
+                "rest_sec": 75
+            },
+            {
+                "name": "Bicycle Crunches",
+                "sets": 4,
+                "reps": 20,
+                "rest_sec": 45
+            },
+            {
+                "name": "Leg Raises (Flat Bench)",
+                "sets": 3,
+                "reps": 15,
+                "rest_sec": 45
+            },
+            {
+                "name": "Russian Twists",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45,
+                "notes": "Each side"
+            }
+        ],
+        "total_time_min": 120
     },
     "saturday": {
-        "title": "Pull Day",
-        "exercises": [
-            "Lat Pulldown",
-            "Face Pulls",
-            "Hammer Curls",
-            "Shrugs"
-        ]
+        "day": "Saturday",
+        "focus": "Full Body HIIT + Core Burn",
+        "cardio": [
+            {
+                "name": "Treadmill (Incline Walk/Jog)",
+                "duration_min": 15,
+                "notes": "Incline 5-8%, pace 5-6 km/h"
+            },
+            {
+                "name": "Push-ups",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            },
+            {
+                "name": "Plank",
+                "sets": 3,
+                "duration_sec": 60,
+                "rest_sec": 30
+            },
+            {
+                "name": "Sit-ups / Crunches",
+                "sets": 3,
+                "reps": 25,
+                "rest_sec": 45
+            },
+            {
+                "name": "Ab Crunch Machine",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 45
+            }
+        ],
+        "daywise": [
+            {
+                "name": "HIIT Cycling",
+                "type": "hiit",
+                "rounds": 10,
+                "work_sec": 40,
+                "rest_sec": 20,
+                "cycles": 2,
+                "rest_between_cycles_sec": 120,
+                "notes": "100% effort on work intervals"
+            },
+            {
+                "name": "Compound Circuit",
+                "type": "circuit",
+                "rounds": 3,
+                "work_sec": 45,
+                "rest_sec": 15,
+                "exercises": [
+                    "Kettlebell Swings",
+                    "Box Jumps / Step-Ups",
+                    "Battle Ropes",
+                    "Burpees",
+                    "Mountain Climbers"
+                ]
+            },
+            {
+                "name": "Plank to Hip Dip",
+                "sets": 3,
+                "reps": 20,
+                "rest_sec": 30
+            },
+            {
+                "name": "Ab Wheel Rollout",
+                "sets": 3,
+                "reps": 10,
+                "rest_sec": 45
+            },
+            {
+                "name": "Dead Bug",
+                "sets": 3,
+                "reps": 12,
+                "rest_sec": 30
+            }
+        ],
+        "total_time_min": 120
     },
     "sunday": {
-        "title": "Rest Day",
-        "exercises": [
-            "Stretching",
-            "Foam Rolling",
-            "Light Walk"
-        ]
+        "day": "Sunday",
+        "focus": "Rest & Recovery",
+        "cardio": [],
+        "daywise": [
+            {
+                "name": "Light Walk",
+                "duration_min": 30,
+                "notes": "Easy pace, active recovery"
+            },
+            {
+                "name": "Stretching / Yoga",
+                "duration_min": 20,
+                "notes": "Full body mobility"
+            },
+            {
+                "name": "Foam Rolling",
+                "duration_min": 15,
+                "notes": "Focus on tight areas"
+            }
+        ],
+        "total_time_min": 65
     }
 }
