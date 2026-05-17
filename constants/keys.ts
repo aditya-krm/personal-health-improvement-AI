@@ -1,0 +1,1 @@
+export const OPENAI_API_KEY = "sk-proj-use-your-own-key bro-xxxxxxxxxx"

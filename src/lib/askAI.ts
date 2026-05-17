@@ -1,7 +1,8 @@
+import { OPENAI_API_KEY } from "@/constants/keys";
 import OpenAI from "openai";
 
 const client = new OpenAI({
-    apiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY,
+    apiKey: OPENAI_API_KEY,
 });
 
 interface AskAIOptions {
@@ -44,11 +45,11 @@ export async function askAI<T = string>(options: AskAIOptions): Promise<AskAIRes
         json = false,
     } = options;
 
-    if (!process.env.EXPO_PUBLIC_OPENAI_API_KEY) {
+    if (!OPENAI_API_KEY) {
         return {
             success: false,
             data: null,
-            error: "OpenAI API key not configured. Set EXPO_PUBLIC_OPENAI_API_KEY in .env",
+            error: "OpenAI API key not configured. Set OPENAI_API_KEY in @/constants/keys",
         };
     }
 
