@@ -7,8 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import exerciseData from "../data/exercises.json";
 import { isSameDay, loadState, saveState, type PersistedState } from "../lib/storage";
+import { loadWorkoutPlan, type WorkoutPlanData } from "../lib/workoutPlan";
 import type { MealEntry, NutritionGoals, NutritionItem } from "../types/nutrition";
 import type { WorkoutExercise, WorkoutState } from "../types/workout";
 
@@ -44,6 +44,7 @@ interface AppContextValue {
   addMeal: (rawInput: string, items: NutritionItem[]) => void;
   removeMeal: (id: string) => void;
   setSteps: (steps: number) => void;
+  refreshWorkout: () => Promise<void>;
 }
 
 // --- Helpers ---
@@ -51,23 +52,18 @@ interface AppContextValue {
 const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] as const;
 
 function formatExerciseDetail(ex: Record<string, unknown>): string {
-  // HIIT type
   if (ex.type === "hiit") {
     return `${ex.rounds} rounds · ${ex.work_sec}s work / ${ex.rest_sec}s rest · ${ex.cycles} cycles`;
   }
-  // Circuit type
   if (ex.type === "circuit") {
     return `${ex.rounds} rounds · ${ex.work_sec}s work / ${ex.rest_sec}s rest`;
   }
-  // Duration-based (treadmill, stretching, etc.)
   if (ex.duration_min) {
     return `${ex.duration_min} min`;
   }
-  // Duration in seconds (plank)
   if (ex.duration_sec && ex.sets) {
     return `${ex.sets}×${ex.duration_sec}s · ${ex.rest_sec}s rest`;
   }
-  // Standard sets × reps
   if (ex.sets && ex.reps) {
     return `${ex.sets}×${ex.reps} · ${ex.rest_sec}s rest`;
   }
@@ -85,9 +81,9 @@ function parseExercises(items: Record<string, unknown>[], section: "cardio" | "d
   }));
 }
 
-function getWorkoutForDate(date: Date): WorkoutState {
-  const dayKey = DAYS[date.getDay()] as keyof typeof exerciseData;
-  const dayData = exerciseData[dayKey] as Record<string, unknown>;
+function getWorkoutFromPlan(date: Date, plan: WorkoutPlanData): WorkoutState {
+  const dayKey = DAYS[date.getDay()];
+  const dayData = (plan[dayKey] ?? {}) as Record<string, unknown>;
 
   const cardioItems = (dayData.cardio as Record<string, unknown>[]) ?? [];
   const daywiseItems = (dayData.daywise as Record<string, unknown>[]) ?? [];
@@ -98,7 +94,7 @@ function getWorkoutForDate(date: Date): WorkoutState {
   ];
 
   return {
-    focus: dayData.focus as string,
+    focus: (dayData.focus as string) ?? "Rest",
     totalTimeMin: (dayData.total_time_min as number) ?? 0,
     exercises,
   };
@@ -106,22 +102,6 @@ function getWorkoutForDate(date: Date): WorkoutState {
 
 function generateId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-}
-
-function getDefaultState(today: Date): AppState {
-  return {
-    day: { date: today, streak: 1 },
-    workout: getWorkoutForDate(today),
-    nutrition: {
-      goals: { calories: 1700, protein: 140, carbs: 180, fat: 55 },
-      meals: [],
-    },
-    activity: {
-      steps: 0,
-      stepsGoal: 10000,
-    },
-    hydrated: false,
-  };
 }
 
 // --- Context ---
@@ -132,16 +112,30 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const today = useMemo(() => new Date(), []);
-  const [state, setState] = useState<AppState>(() => getDefaultState(today));
+  const [state, setState] = useState<AppState>({
+    day: { date: today, streak: 1 },
+    workout: { focus: "", totalTimeMin: 0, exercises: [] },
+    nutrition: {
+      goals: { calories: 1700, protein: 140, carbs: 180, fat: 55 },
+      meals: [],
+    },
+    activity: { steps: 0, stepsGoal: 10000 },
+    hydrated: false,
+  });
   const isInitialMount = useRef(true);
 
-  // Load persisted state on mount
+  // Load persisted state + workout plan on mount
   useEffect(() => {
     (async () => {
-      const persisted = await loadState();
+      const [persisted, plan] = await Promise.all([loadState(), loadWorkoutPlan()]);
 
       if (!persisted) {
-        setState((prev) => ({ ...prev, hydrated: true }));
+        // First time — use plan for today's workout
+        setState((prev) => ({
+          ...prev,
+          workout: getWorkoutFromPlan(today, plan),
+          hydrated: true,
+        }));
         return;
       }
 
@@ -163,9 +157,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
           hydrated: true,
         });
       } else {
+        // New day — get fresh workout from plan
         setState({
           day: { date: today, streak: persisted.streak + 1 },
-          workout: getWorkoutForDate(today),
+          workout: getWorkoutFromPlan(today, plan),
           nutrition: {
             goals: persisted.nutrition.goals,
             meals: [],
@@ -272,8 +267,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }));
   };
 
+  /**
+   * Re-read the workout plan from disk and rebuild today's workout.
+   * Call this after editing/importing the plan so the home & workout pages update.
+   */
+  const refreshWorkout = async () => {
+    const plan = await loadWorkoutPlan();
+    const freshWorkout = getWorkoutFromPlan(today, plan);
+    setState((prev) => ({
+      ...prev,
+      workout: freshWorkout,
+    }));
+  };
+
   return (
-    <AppContext.Provider value={{ state, setStreak, toggleExercise, addMeal, removeMeal, setSteps }}>
+    <AppContext.Provider
+      value={{ state, setStreak, toggleExercise, addMeal, removeMeal, setSteps, refreshWorkout }}
+    >
       {children}
     </AppContext.Provider>
   );
